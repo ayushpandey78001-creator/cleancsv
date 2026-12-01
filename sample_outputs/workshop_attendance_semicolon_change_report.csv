@@ -1,0 +1,17 @@
+row_index,column,original_value,cleaned_value,category,rule,status,confidence,note
+1,Event Date,06/07/2026,2026-07-06,date,ambiguous_date_resolved_dmy,flagged,0.75,Ambiguous date resolved as DMY (2026-07-06); alternative MDY is 2026-06-07.
+1,Mobile,9876511122,+91 98765 11122,phone,phone_added_country_code,cleaned,0.98,Added +91 country code and standardized spacing.
+2,Participant Name,Meera Krishnn,Meera Krishnan,name,fuzzy_name_canonicalized,cleaned,0.963,Matched spelling variation 'Meera Krishnn' to canonical name 'Meera Krishnan' (96% similarity).
+2,__ROW__,Row 2,<REMOVED>,duplicate,normalized_duplicate_removed,removed,1.0,Became duplicate of original row 1 after cleaning; removed.
+3,__ROW__,<BLANK ROW>,<REMOVED>,blank_row,remove_blank_row,removed,1.0,Completely blank or whitespace-only row removed.
+4,Event Date,18-Apr-2026,2026-04-18,date,mixed_text_date_parsed,cleaned,0.95,Parsed mixed date format to %Y-%m-%d.
+4,Mobile,09765432109,+91 97654 32109,phone,phone_replaced_leading_zero,cleaned,0.98,Replaced leading '0' trunk prefix with +91.
+5,Event Date,18/04/2026,2026-04-18,date,numeric_dmy_parsed,cleaned,1.0,Normalized numeric date to %Y-%m-%d.
+5,Mobile,+91-97654-32109,+91 97654 32109,phone,phone_standardized_plus91,cleaned,1.0,Standardized +91 phone formatting.
+5,Participant Name,Devansh Kulkerni,Devansh Kulkarni,name,fuzzy_name_canonicalized,cleaned,0.938,Matched spelling variation 'Devansh Kulkerni' to canonical name 'Devansh Kulkarni' (93% similarity).
+5,__ROW__,Row 5,<REMOVED>,duplicate,normalized_duplicate_removed,removed,1.0,Became duplicate of original row 4 after cleaning; removed.
+6,Event Date,"April 9, 2026",2026-04-09,date,mixed_text_date_parsed,cleaned,0.95,Parsed mixed date format to %Y-%m-%d.
+6,Mobile,9810098100,+91 98100 98100,phone,phone_added_country_code,cleaned,0.98,Added +91 country code and standardized spacing.
+7,Event Date,09/04/2026,2026-04-09,date,ambiguous_date_resolved_dmy,flagged,0.75,Ambiguous date resolved as DMY (2026-04-09); alternative MDY is 2026-09-04.
+7,Mobile,919810098100,+91 98100 98100,phone,phone_standardized_plus91,cleaned,1.0,Standardized +91 phone formatting.
+7,__ROW__,Row 7,<REMOVED>,duplicate,normalized_duplicate_removed,removed,1.0,Became duplicate of original row 6 after cleaning; removed.

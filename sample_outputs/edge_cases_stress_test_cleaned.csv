@@ -1,0 +1,7 @@
+Name,DOB,Contact,Notes
+Aditi Mishra,2026-04-03,+91 98765 43210,Ambiguous DMY vs MDY
+Aditi Mishra,2026-04-03,+91 98765 43210,Fuzzy name + normalized duplicate
+Ritesh Kumar,2026-11-12,+91 98765 43211,Ambiguous date + leading zero phone
+Neha Singh,2026-11-29,+91 98765 43212,Redundant zero after +91
+Arjun Mehta,not-a-date,abc-phone,Both date and phone invalid
+Pooja Yadav,29/02/2026,98765,Non-leap year invalid date + short phone

@@ -1,0 +1,14 @@
+row_index,column,original_value,cleaned_value,category,rule,status,confidence,note
+1,Contact,9876543210,+91 98765 43210,phone,phone_added_country_code,cleaned,0.98,Added +91 country code and standardized spacing.
+1,DOB,03/04/2026,2026-04-03,date,ambiguous_date_resolved_dmy,flagged,0.75,Ambiguous date resolved as DMY (2026-04-03); alternative MDY is 2026-03-04.
+2,DOB,03/04/2026,2026-04-03,date,ambiguous_date_resolved_dmy,flagged,0.75,Ambiguous date resolved as DMY (2026-04-03); alternative MDY is 2026-03-04.
+2,Name,Aditi Misra,Aditi Mishra,name,fuzzy_name_canonicalized,cleaned,0.957,Matched spelling variation 'Aditi Misra' to canonical name 'Aditi Mishra' (95% similarity).
+3,__ROW__,<BLANK ROW>,<REMOVED>,blank_row,remove_blank_row,removed,1.0,Completely blank or whitespace-only row removed.
+4,__ROW__,<BLANK ROW>,<REMOVED>,blank_row,remove_blank_row,removed,1.0,Completely blank or whitespace-only row removed.
+5,Contact,09876543211,+91 98765 43211,phone,phone_replaced_leading_zero,cleaned,0.98,Replaced leading '0' trunk prefix with +91.
+5,DOB,12/11/2026,2026-11-12,date,ambiguous_date_resolved_dmy,flagged,0.75,Ambiguous date resolved as DMY (2026-11-12); alternative MDY is 2026-12-11.
+6,Contact,+9109876543212,+91 98765 43212,phone,phone_removed_redundant_zero_after_91,cleaned,0.95,Removed redundant '0' after +91 country code.
+7,Contact,abc-phone,abc-phone,phone,invalid_phone_letters,flagged,0.0,Contains alphabetic characters; cannot normalize as phone number.
+7,DOB,not-a-date,not-a-date,date,invalid_date_flagged,flagged,0.0,Could not parse as a valid calendar date; manual review required.
+8,Contact,98765,98765,phone,invalid_phone_flagged,flagged,0.0,Invalid phone number (5 digits); expected 10-digit Indian mobile or valid E.164 number.
+8,DOB,29/02/2026,29/02/2026,date,invalid_date_flagged,flagged,0.0,Could not parse as a valid calendar date; manual review required.

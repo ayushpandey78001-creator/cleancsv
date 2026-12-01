@@ -1,0 +1,215 @@
+{
+  "project": "CLEANCSV",
+  "summary": {
+    "rows_before": 8,
+    "rows_after": 6,
+    "rows_removed": 2,
+    "blank_rows_removed": 2,
+    "duplicates_removed": 0,
+    "dates_cleaned": 5,
+    "phones_cleaned": 5,
+    "names_cleaned": 1,
+    "whitespace_cleaned": 0,
+    "total_changes": 13,
+    "cleaned_count": 4,
+    "flagged_count": 7,
+    "removed_count": 2,
+    "changes_by_category": {
+      "phone": 5,
+      "date": 5,
+      "name": 1,
+      "blank_row": 2
+    },
+    "changes_by_column": {
+      "Contact": 5,
+      "DOB": 5,
+      "Name": 1
+    }
+  },
+  "quality_score": {
+    "before": 83.8,
+    "after": 89.8
+  },
+  "ambiguous_dates": [
+    {
+      "row_index": 1,
+      "column": "DOB",
+      "original_value": "03/04/2026",
+      "dmy_interpretation": "2026-04-03",
+      "mdy_interpretation": "2026-03-04",
+      "applied_order": "DMY",
+      "applied_value": "2026-04-03"
+    },
+    {
+      "row_index": 2,
+      "column": "DOB",
+      "original_value": "03/04/2026",
+      "dmy_interpretation": "2026-04-03",
+      "mdy_interpretation": "2026-03-04",
+      "applied_order": "DMY",
+      "applied_value": "2026-04-03"
+    },
+    {
+      "row_index": 5,
+      "column": "DOB",
+      "original_value": "12/11/2026",
+      "dmy_interpretation": "2026-11-12",
+      "mdy_interpretation": "2026-12-11",
+      "applied_order": "DMY",
+      "applied_value": "2026-11-12"
+    }
+  ],
+  "name_clusters": {
+    "Name": {
+      "Aditi Mishra": [
+        "Aditi Mishra",
+        "Aditi Misra"
+      ]
+    }
+  },
+  "changes": [
+    {
+      "row_index": 1,
+      "column": "Contact",
+      "original_value": "9876543210",
+      "cleaned_value": "+91 98765 43210",
+      "category": "phone",
+      "rule": "phone_added_country_code",
+      "status": "cleaned",
+      "confidence": 0.98,
+      "note": "Added +91 country code and standardized spacing."
+    },
+    {
+      "row_index": 1,
+      "column": "DOB",
+      "original_value": "03/04/2026",
+      "cleaned_value": "2026-04-03",
+      "category": "date",
+      "rule": "ambiguous_date_resolved_dmy",
+      "status": "flagged",
+      "confidence": 0.75,
+      "note": "Ambiguous date resolved as DMY (2026-04-03); alternative MDY is 2026-03-04."
+    },
+    {
+      "row_index": 2,
+      "column": "DOB",
+      "original_value": "03/04/2026",
+      "cleaned_value": "2026-04-03",
+      "category": "date",
+      "rule": "ambiguous_date_resolved_dmy",
+      "status": "flagged",
+      "confidence": 0.75,
+      "note": "Ambiguous date resolved as DMY (2026-04-03); alternative MDY is 2026-03-04."
+    },
+    {
+      "row_index": 2,
+      "column": "Name",
+      "original_value": "Aditi Misra",
+      "cleaned_value": "Aditi Mishra",
+      "category": "name",
+      "rule": "fuzzy_name_canonicalized",
+      "status": "cleaned",
+      "confidence": 0.957,
+      "note": "Matched spelling variation 'Aditi Misra' to canonical name 'Aditi Mishra' (95% similarity)."
+    },
+    {
+      "row_index": 3,
+      "column": "__ROW__",
+      "original_value": "<BLANK ROW>",
+      "cleaned_value": "<REMOVED>",
+      "category": "blank_row",
+      "rule": "remove_blank_row",
+      "status": "removed",
+      "confidence": 1.0,
+      "note": "Completely blank or whitespace-only row removed."
+    },
+    {
+      "row_index": 4,
+      "column": "__ROW__",
+      "original_value": "<BLANK ROW>",
+      "cleaned_value": "<REMOVED>",
+      "category": "blank_row",
+      "rule": "remove_blank_row",
+      "status": "removed",
+      "confidence": 1.0,
+      "note": "Completely blank or whitespace-only row removed."
+    },
+    {
+      "row_index": 5,
+      "column": "Contact",
+      "original_value": "09876543211",
+      "cleaned_value": "+91 98765 43211",
+      "category": "phone",
+      "rule": "phone_replaced_leading_zero",
+      "status": "cleaned",
+      "confidence": 0.98,
+      "note": "Replaced leading '0' trunk prefix with +91."
+    },
+    {
+      "row_index": 5,
+      "column": "DOB",
+      "original_value": "12/11/2026",
+      "cleaned_value": "2026-11-12",
+      "category": "date",
+      "rule": "ambiguous_date_resolved_dmy",
+      "status": "flagged",
+      "confidence": 0.75,
+      "note": "Ambiguous date resolved as DMY (2026-11-12); alternative MDY is 2026-12-11."
+    },
+    {
+      "row_index": 6,
+      "column": "Contact",
+      "original_value": "+9109876543212",
+      "cleaned_value": "+91 98765 43212",
+      "category": "phone",
+      "rule": "phone_removed_redundant_zero_after_91",
+      "status": "cleaned",
+      "confidence": 0.95,
+      "note": "Removed redundant '0' after +91 country code."
+    },
+    {
+      "row_index": 7,
+      "column": "Contact",
+      "original_value": "abc-phone",
+      "cleaned_value": "abc-phone",
+      "category": "phone",
+      "rule": "invalid_phone_letters",
+      "status": "flagged",
+      "confidence": 0.0,
+      "note": "Contains alphabetic characters; cannot normalize as phone number."
+    },
+    {
+      "row_index": 7,
+      "column": "DOB",
+      "original_value": "not-a-date",
+      "cleaned_value": "not-a-date",
+      "category": "date",
+      "rule": "invalid_date_flagged",
+      "status": "flagged",
+      "confidence": 0.0,
+      "note": "Could not parse as a valid calendar date; manual review required."
+    },
+    {
+      "row_index": 8,
+      "column": "Contact",
+      "original_value": "98765",
+      "cleaned_value": "98765",
+      "category": "phone",
+      "rule": "invalid_phone_flagged",
+      "status": "flagged",
+      "confidence": 0.0,
+      "note": "Invalid phone number (5 digits); expected 10-digit Indian mobile or valid E.164 number."
+    },
+    {
+      "row_index": 8,
+      "column": "DOB",
+      "original_value": "29/02/2026",
+      "cleaned_value": "29/02/2026",
+      "category": "date",
+      "rule": "invalid_date_flagged",
+      "status": "flagged",
+      "confidence": 0.0,
+      "note": "Could not parse as a valid calendar date; manual review required."
+    }
+  ]
+}
